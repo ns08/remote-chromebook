@@ -1,0 +1,9 @@
+{
+  "name": "Remote Target Chromebook",
+  "short_name": "RemoteTargetCB",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#111827",
+  "description": "Chromebook single-view remote target client"
+}

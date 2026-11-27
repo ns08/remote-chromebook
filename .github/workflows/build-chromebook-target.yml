@@ -1,0 +1,22 @@
+name: Build Chromebook Remote Target
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Chromebook PWA bundle
+        run: |
+          mkdir -p dist_chromebook
+          cp -r pwa/* dist_chromebook/
+          zip -r dist_chromebook/remote-target-chromebook.zip dist_chromebook/manifest.webmanifest dist_chromebook/index.html dist_chromebook/app.js
+      - name: Upload Chromebook artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: remote-target-chromebook-pwa
+          path: dist_chromebook/remote-target-chromebook.zip

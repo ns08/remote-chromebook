@@ -1,4 +1,4 @@
-name: Build Chromebook Remote Target
+name: Build Chromebook Background Target
 
 on:
   push:
@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Package Chromebook PWA bundle
+      - name: Package Chromebook background PWA ZIP
         run: |
-          mkdir -p dist_chromebook
-          cp -r pwa/* dist_chromebook/
-          zip -r dist_chromebook/remote-target-chromebook.zip dist_chromebook/manifest.webmanifest dist_chromebook/index.html dist_chromebook/app.js
+          mkdir -p out_chromebook
+          cp -r pwa/* out_chromebook/
+          zip -r out_chromebook/remote-target-chromebook-daemon.zip out_chromebook/manifest.webmanifest out_chromebook/index.html out_chromebook/app.js out_chromebook/sw.js
       - name: Upload Chromebook artifact
         uses: actions/upload-artifact@v4
         with:
-          name: remote-target-chromebook-pwa
-          path: dist_chromebook/remote-target-chromebook.zip
+          name: remote-target-chromebook-daemon
+          path: out_chromebook/remote-target-chromebook-daemon.zip

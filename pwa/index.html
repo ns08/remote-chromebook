@@ -3,49 +3,24 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Remote Target Chromebook (1画面1機能)</title>
+  <title>RemoteTargetChromebookDaemon</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <style>
-    * { box-sizing: border-box; }
     body { font-family: sans-serif; max-width: 640px; margin: 20px auto; padding: 0 14px; background: #f9fafb; }
-    .panel { display: none; background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    .panel.active { display: block; }
-    .banner { background: #eff6ff; color: #1e3a8a; padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-weight: 700; }
-    input, select, button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 15px; }
-    button { cursor: pointer; }
+    input, button { display: block; width: 100%; margin: 8px 0; padding: 10px; font-size: 15px; box-sizing: border-box; }
     pre { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; white-space: pre-wrap; }
   </style>
 </head>
 <body>
-  <h1>Remote Target (Chromebook)</h1>
-  <label>表示機能</label>
-  <select id="viewSelect">
-    <option value="auth">1. アカウントID/PW・接続キー・秘密の質問</option>
-    <option value="key">2. 接続キー表示</option>
-    <option value="share">3. 画面共有・ログ</option>
-  </select>
-  <div id="keyBanner" class="banner">接続キー: 未設定</div>
-
-  <section id="panel-auth" class="panel active">
-    <input id="loginId" placeholder="アカウントID" />
-    <input id="password" type="password" placeholder="パスワード (PW)" />
-    <input id="connectKey" placeholder="接続キー" />
-    <input id="secretAnswer" placeholder="秘密の質問の答え" />
-    <button id="connectBtn">認証して接続（キャッシュ保存）</button>
-    <button id="reconnectBtn" disabled>前回の接続先へ再接続</button>
-    <p id="status">状態: 未接続</p>
-  </section>
-
-  <section id="panel-key" class="panel">
-    <pre id="bigKeyBox">未設定</pre>
-    <button id="copyKeyBtn">接続キーをコピー</button>
-  </section>
-
-  <section id="panel-share" class="panel">
-    <button id="shareBtn">画面共有 開始/停止</button>
-    <pre id="log"></pre>
-  </section>
-
+  <h1>Remote Target Daemon (Chromebook)</h1>
+  <p id="keyLabel">接続キー: 未設定</p>
+  <input id="loginId" placeholder="アカウントID" />
+  <input id="password" type="password" placeholder="パスワード (PW)" />
+  <input id="connectKey" placeholder="接続キー" />
+  <input id="secretAnswer" placeholder="秘密の質問の答え" />
+  <button id="saveStartBtn">保存して常時稼働開始</button>
+  <p id="status">状態: 常時ループ初期化中</p>
+  <pre id="log"></pre>
   <script src="app.js"></script>
 </body>
 </html>
